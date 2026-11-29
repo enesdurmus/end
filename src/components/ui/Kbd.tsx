@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { Icon, IconName } from "./Icon";
+import { MOD_LABEL } from "../../lib/platform";
 
 const GLYPH: Record<string, IconName> = {
   "↑": "up", "↓": "down", "←": "left", "→": "right", "↵": "enter", "⌫": "backspace", "⌘": "command",
@@ -7,7 +8,7 @@ const GLYPH: Record<string, IconName> = {
 
 // Key glyphs are drawn as icons: system fonts render ⌘ ↵ ⌫ unevenly (or not at all on Linux)
 function Glyphs({ text }: { text: string }) {
-  return text.split(/([↑↓←→↵⌫⌘])/).filter(Boolean).map((t, i) =>
+  return text.replace(/⌘/g, MOD_LABEL).split(/([↑↓←→↵⌫⌘])/).filter(Boolean).map((t, i) =>
     GLYPH[t] ? <Icon key={i} name={GLYPH[t]} /> : <span key={i} className="whitespace-pre">{t}</span>
   );
 }

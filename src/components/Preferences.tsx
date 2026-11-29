@@ -6,6 +6,7 @@ import { Input } from "./ui/Input";
 import { Kbd } from "./ui/Kbd";
 import { Icon, IconName } from "./ui/Icon";
 import { StatusBar } from "./StatusBar";
+import { isWindows, SUPER_LABEL } from "../lib/platform";
 
 type Prefs = {
   toggle_shortcut: string;
@@ -36,7 +37,7 @@ function acceleratorFromEvent(e: KeyboardEvent, held: Set<string>): string | nul
 }
 
 const keyParts = (accel: string) =>
-  accel.split("+").map((k) => k.replace(/^(Key|Digit)/, "").replace(/^Arrow/, ""));
+  accel.split("+").map((k) => k === "Super" ? SUPER_LABEL : k.replace(/^(Key|Digit)/, "").replace(/^Arrow/, ""));
 
 function PrefRow({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
@@ -290,7 +291,7 @@ export function Preferences({ onClose }: { onClose: () => void }) {
 
         <Section title="System" icon="settings">
           <SnapRow enabled={prefs.window_management} onChanged={(on) => patch({ window_management: on })} />
-          <AccessRow />
+          {!isWindows && <AccessRow />}
         </Section>
       </div>
       <StatusBar left="" hints={[["Back", "esc"]]} />
