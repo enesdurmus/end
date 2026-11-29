@@ -4,6 +4,7 @@ use std::time::Duration;
 
 const GOOGLE_ENDPOINT: &str = "https://translate.googleapis.com/translate_a/single";
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
+const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
 
@@ -12,6 +13,7 @@ fn client() -> &'static reqwest::Client {
     CLIENT.get_or_init(|| {
         reqwest::Client::builder()
             .timeout(REQUEST_TIMEOUT)
+            .user_agent(USER_AGENT)
             .build()
             .expect("failed to build reqwest client")
     })
