@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1](https://github.com/enesdurmus/end/compare/v0.8.0...v0.8.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **translate:** send a browser user agent to avoid 429 on first request ([cd7b3bc](https://github.com/enesdurmus/end/commit/cd7b3bc2ab13aca8b6bc97b2dfc035dec3463843))
+
 ## [0.8.0](https://github.com/enesdurmus/end/compare/v0.7.0...v0.8.0) (2026-11-29)
 
 
