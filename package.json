@@ -1,7 +1,7 @@
 {
   "name": "end",
   "private": true,
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "A fast, keyboard-driven app launcher for macOS, Linux and Windows.",
   "author": "Enes Durmus",
   "license": "MIT",
