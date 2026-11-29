@@ -2,6 +2,7 @@ import { Dispatch, RefObject, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Result } from "../types";
 import { Mode, NavAction, ROW_SHORTCUTS } from "../lib/navigation";
+import { hasMod } from "../lib/platform";
 
 type Args = {
   dispatch: Dispatch<NavAction>;
@@ -31,14 +32,14 @@ export function useKeyboardNav({
       // any printable key while the input isn't focused -> send it to the search box
       if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) inputRef.current?.focus();
 
-      if (rowShortcuts && e.metaKey && /^[1-9]$/.test(e.key) && Number(e.key) <= ROW_SHORTCUTS) {
+      if (rowShortcuts && hasMod(e) && /^[1-9]$/.test(e.key) && Number(e.key) <= ROW_SHORTCUTS) {
         const r = results[Number(e.key) - 1];
         if (r) { e.preventDefault(); r.run(); }
         return;
       }
 
       // translate-only shortcuts; advertised in the status bar
-      if (mode === "translate" && e.metaKey) {
+      if (mode === "translate" && hasMod(e)) {
         if (e.key === "p" && !picking) { e.preventDefault(); dispatch({ type: "pickLang" }); return; }
         if (e.key === "s" && !picking) { e.preventDefault(); dispatch({ type: "swap", detected }); return; }
         if (e.key === "Backspace" && !query.trim() && !picking) {
@@ -48,7 +49,7 @@ export function useKeyboardNav({
         }
       }
 
-      if (mode === "gif" && e.metaKey && e.key === "o") {
+      if (mode === "gif" && hasMod(e) && e.key === "o") {
         e.preventDefault();
         invoke("open_gif_dir");
         return;
@@ -56,7 +57,7 @@ export function useKeyboardNav({
 
       // ←/→ walk the tabs, but only once the caret has nothing left to move over,
       // so editing the query with the arrows still works
-      if (onTab && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.metaKey && !e.altKey) {
+      if (onTab && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !hasMod(e) && !e.altKey) {
         const el = inputRef.current;
         const atEdge = !el || (e.key === "ArrowLeft"
           ? el.selectionStart === 0 && el.selectionEnd === 0
@@ -78,7 +79,7 @@ export function useKeyboardNav({
       } else if (e.key === "Enter") {
         const r = results[selected];
         // ⌘Enter is "the other action" (paste); plain Enter is the primary one
-        if (e.metaKey && r?.altRun) r.altRun();
+        if (hasMod(e) && r?.altRun) r.altRun();
         else r?.run();
       }
     };

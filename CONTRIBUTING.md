@@ -8,6 +8,8 @@ npm run tauri dev
 ```
 
 On Linux, you'll need a few system packages first — see [`docs/linux.md`](docs/linux.md).
+On Windows, install the Visual Studio C++ Build Tools and the MSVC Rust toolchain
+(`x86_64-pc-windows-msvc`).
 
 ## Tests
 

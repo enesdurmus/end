@@ -6,6 +6,7 @@ pub struct AppEntry {
     pub path: String,
 }
 
+#[cfg(target_os = "linux")]
 mod screenshot;
 
 pub trait Platform: Send + Sync {
@@ -47,12 +48,13 @@ pub(crate) use linux::wayland;
 mod windows;
 #[cfg(target_os = "windows")]
 pub use windows::Windows as Host;
+#[cfg(target_os = "windows")]
+pub(crate) use windows::suppress_system_menu;
 
 pub fn host() -> Host {
     Host
 }
 
-#[cfg(any(target_os = "macos", target_os = "linux"))]
 pub(crate) fn base64_encode(data: &[u8]) -> String {
     const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut s = String::with_capacity(data.len().div_ceil(3) * 4);

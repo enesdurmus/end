@@ -2,6 +2,10 @@ use tauri::{AppHandle, Manager, Runtime, WindowEvent};
 
 pub fn wire<R: Runtime>(app: &AppHandle<R>) {
     let main = app.get_webview_window("main").unwrap();
+    #[cfg(target_os = "windows")]
+    if let Ok(hwnd) = main.hwnd() {
+        crate::platform::suppress_system_menu(hwnd);
+    }
     let main2 = main.clone();
     main.on_window_event(move |e| {
         if let WindowEvent::Focused(false) = e {

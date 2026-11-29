@@ -14,6 +14,16 @@ fn default_image_limit() -> usize {
     DEFAULT_IMAGE_LIMIT
 }
 
+#[cfg(not(target_os = "windows"))]
+const DEFAULT_TOGGLE_SHORTCUT: &str = "Super+Space";
+#[cfg(target_os = "windows")]
+const DEFAULT_TOGGLE_SHORTCUT: &str = "Control+Alt+Space";
+
+#[cfg(not(target_os = "windows"))]
+const DEFAULT_CLIPBOARD_SHORTCUT: &str = "Super+Shift+KeyV";
+#[cfg(target_os = "windows")]
+const DEFAULT_CLIPBOARD_SHORTCUT: &str = "Alt+Shift+KeyV";
+
 fn default_screenshot_shortcut() -> String {
     "Alt+Shift+KeyS".into()
 }
@@ -50,8 +60,8 @@ pub struct Preferences {
 impl Default for Preferences {
     fn default() -> Self {
         Preferences {
-            toggle_shortcut: "Super+Space".into(),
-            clipboard_shortcut: "Super+Shift+KeyV".into(),
+            toggle_shortcut: DEFAULT_TOGGLE_SHORTCUT.into(),
+            clipboard_shortcut: DEFAULT_CLIPBOARD_SHORTCUT.into(),
             screenshot_shortcut: default_screenshot_shortcut(),
             window_management: false,
             history_limit: DEFAULT_HISTORY_LIMIT,
@@ -119,6 +129,15 @@ mod tests {
         let json = r#"{"toggle_shortcut":"Super+Space","clipboard_shortcut":"Super+Shift+KeyV"}"#;
         let p: Preferences = serde_json::from_str(json).unwrap();
         assert!(!p.window_management);
+    }
+
+    #[test]
+    fn default_shortcuts_parse() {
+        use std::str::FromStr;
+        let p = Preferences::default();
+        for s in [&p.toggle_shortcut, &p.clipboard_shortcut, &p.screenshot_shortcut] {
+            tauri_plugin_global_shortcut::Shortcut::from_str(s).expect(s);
+        }
     }
 
     #[test]
