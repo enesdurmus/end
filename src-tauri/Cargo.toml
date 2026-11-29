@@ -1,6 +1,6 @@
 [package]
 name = "end"
-version = "0.7.0"
+version = "0.8.0"
 description = "A fast, keyboard-driven app launcher for macOS, Linux and Windows."
 authors = ["Enes Durmus"]
 license = "MIT"
